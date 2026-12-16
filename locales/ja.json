@@ -19,6 +19,10 @@
       "display_name": "フォワードプロキシサービス",
       "description": "認証機能付きのローカルフォワードプロキシサーバーを起動します"
     },
+    "TunProxy": {
+      "display_name": "TUNゲームアクセラレータプロキシ",
+      "description": "UDP Full-Coneとプロセス追跡に対応した高性能TUN仮想アダプターゲームプロキシを起動します"
+    },
     "HttpDownload": {
       "display_name": "HTTPファイルダウンロード",
       "description": "URLからファイルをダウンロードします（タイムアウトや証明書無視対応）"
@@ -42,6 +46,18 @@
     "HttpWebhook": {
       "display_name": "HTTP Webhookリスナー",
       "description": "外部システムからのWebhookコールバック通知を受信するローカルリスナー"
+    },
+    "HttpResponse": {
+      "display_name": "HTTP動的レスポンス返信",
+      "description": "request_idに基づいて待機中のソケットを取得し、算出したステータスコードとレスポンスをクライアントに返信"
+    },
+    "HttpPayloadParse": {
+      "display_name": "HTTP ペイロード適応型パーサー (HttpPayloadParse)",
+      "description": "Content-Type に基づいて Multipart、Form-Urlencoded、または JSON ペイロードを適応的に解析し、添付ファイルとフォームフィールドを抽出"
+    },
+    "HttpServerListen": {
+      "display_name": "HTTP API サーバー待受",
+      "description": "HTTP API サーバーポートを開放してリクエストを保留し、Switchと連携して動的レスポンスを提供"
     },
     "NetworkClose": {
       "display_name": "ネットワーク切断",
@@ -93,7 +109,27 @@
     },
     "VideoDownload": {
       "display_name": "ストリーミング動画ダウンロード",
-      "description": "HLS/M3U8ストリーミング動画を解析・高速ダウンロードしてMP4に結合します"
+      "description": "HLS/M3U8ストリーミング動画を解析・高速ダウンロードしてMP4に結合します",
+      "presets": {
+        "audio_best_mp3": "🎵 最高音質音声を抽出 (MP3 320kbps)",
+        "video_1080p_mp4": "🎬 1080P フルHD制限 (MP4自動結合)",
+        "video_best_quality": "🌟 最高原画質・全音声トラック結合 (MKV)",
+        "subtitles_embed": "📝 字幕自動取得・多言語字幕埋め込み",
+        "subtitles_only": "📄 字幕ファイルのみ取得 (SRT 独立保存)",
+        "ratelimit_5m": "🛡️ 速度制限 5MB/s・高耐障害リトライ (ブロック防止)",
+        "fast_no_metadata": "⚡ 高速ダウンロード (サムネイル・メタデータ注入スキップ)",
+        "None": "None (Cookieを抽出しない)",
+        "Default": "Default (メインプロファイル)",
+        "Profile 1": "Profile 1 (ユーザープロファイル 1)",
+        "Profile 2": "Profile 2 (ユーザープロファイル 2)",
+        "Profile 3": "Profile 3 (ユーザープロファイル 3)"
+      },
+      "fields": {
+        "cookiefile": {
+          "display_name": "Cookie ファイルまたはテキスト",
+          "description": "認証用 Netscape 形式 Cookie ファイルパス、または直接貼り付けた Cookie テキスト内容"
+        }
+      }
     },
     "WebSocketConnect": {
       "display_name": "WebSocket接続確立",
@@ -106,6 +142,30 @@
     "WebSocketSend": {
       "display_name": "WebSocketメッセージ送信",
       "description": "WebSocket経由でテキストまたはJSONメッセージをリアルタイム送信します"
+    },
+    "ModbusConnect": {
+      "display_name": "Modbusマスター接続",
+      "description": "Modbus TCP、RTUシリアル、またはRTU-over-TCP接続を確立し、接続プールに登録します"
+    },
+    "ModbusRead": {
+      "display_name": "Modbus読み取り",
+      "description": "Modbusマスターとしてコイル、離散入力、保持レジスタ、入力レジスタ(FC01-FC04)を読み取り、複数型とバイトオーダーでデコードします"
+    },
+    "ModbusWrite": {
+      "display_name": "Modbus書き込み",
+      "description": "Modbusマスターとしてコイルまたは保持レジスタ(FC05/FC06/FC15/FC16)へ単一・複数値を書き込みます"
+    },
+    "ModbusPoll": {
+      "display_name": "Modbus周期ポーリング監視",
+      "description": "一定周期でModbusスレーブのレジスタやコイルをポーリングし、変化時または毎回非同期コールバックを発火します"
+    },
+    "ModbusSlaveListen": {
+      "display_name": "Modbusスレーブサーバー待受",
+      "description": "ローカルModbus TCP/RTUスレーブサーバーを起動し、4領域メモリを管理して外部マスター書き込み時に非同期イベントを発火します"
+    },
+    "ModbusSlaveData": {
+      "display_name": "Modbusスレーブレジスタ読み書き",
+      "description": "稼働中のローカルModbusスレーブの4領域レジスタ・コイルメモリをワークフローから読み書きします"
     }
   }
 }

@@ -1,6 +1,6 @@
 ﻿# 网络数据接收 (NetworkReceive)
 
-从已连接的网络通道中按定界符、固定长度或全部可用流读取数据。
+从已连接的网络通道中按定界符、固定长度、包头长度拆包（LengthField）或全部可用流读取数据。
 
 ## 运行参数
 
@@ -11,7 +11,7 @@
 * **读取模式 (`read_mode`)**
   * 类型: `string`
   * 默认值: `"AllAvailable"`
-  * 描述: 数据读取分包模式。可选值：`AllAvailable`, `UntilDelimiter`, `FixedLength`。
+  * 描述: 数据读取分包模式。可选值：`AllAvailable`, `UntilDelimiter`, `FixedLength`, `LengthFieldBE2`, `LengthFieldBE4`, `LengthFieldLE2`, `LengthFieldLE4`, `LengthField1`。
 * **定界结束符 (`delimiter`)**
   * 类型: `string`
   * 默认值: `"\\n"`
@@ -32,7 +32,7 @@
 ## 输出
 
 * 类型: `string`
-* 描述: 读取解析后的数据内容。
+* 描述: 读取解析后的数据内容。同时自动写入 `last_socket_received` 与 `last_received_bytes_count` 流程变量。
 
 ## 使用示例
 
@@ -40,10 +40,10 @@
 {
   "tag": "NetworkReceive",
   "socket": "plc_conn",
-  "read_mode": "UntilDelimiter",
+  "read_mode": "LengthFieldBE2",
   "delimiter": "\\r\\n",
   "length": 1024,
-  "data_mode": "Text",
+  "data_mode": "Hex",
   "timeout_ms": 3000
 }
 ```

@@ -1,6 +1,6 @@
 ﻿# 通用 HTTP 请求 (HttpRequest)
 
-综合 HTTP 客户端，支持任意请求方法、文件上传、自动重试、网络代理与状态断言。
+综合 HTTP 客户端，支持任意请求方法、文件上传、自动重试、网络代理、状态断言、自动 Session Cookie 保持与 SSE 流式解析。
 
 ## 运行参数
 
@@ -42,7 +42,6 @@
   * 描述: 是否跳过证书安全警告。
 * **网络代理 (Proxy) (`proxy`)**
   * 类型: `string`
-  * 默认值: `""`
   * 描述: HTTP 或 SOCKS5 代理服务器地址。
 * **重试次数 (`retry_count`)**
   * 类型: `number`
@@ -53,10 +52,17 @@
   * 默认值: `0`
   * 描述: 期望的响应状态码，非 0 时校验不符将触发失败。
 
-## 输出
+## 输出与注入变量
 
 * 类型: `string`
 * 描述: 服务器响应正文内容。
+* 自动注入流程变量：
+  * `http_status_code`: 响应状态码 (如 `200`)
+  * `http_elapsed_ms`: 请求耗时毫秒数
+  * `http_response_headers`: JSON 格式响应头 map
+  * `http_response_json`: 格式化 JSON 响应结构（当返回为 JSON 时）
+  * `http_last_cookies`: 自动提取并保持的 `Set-Cookie` 标头，后续请求自动重用
+  * `http_response_stream`: SSE (`text/event-stream`) 拆解的 JSON 事件数组
 
 ## 使用示例
 

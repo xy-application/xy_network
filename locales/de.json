@@ -19,6 +19,10 @@
       "display_name": "Forward-Proxy-Dienst",
       "description": "Startet einen lokalen Forward-Proxy-Server mit Authentifizierung"
     },
+    "TunProxy": {
+      "display_name": "TUN-Spiel-Proxy-Beschleuniger",
+      "description": "Startet einen hochleistungsfähigen TUN-Gaming-Proxy-Beschleuniger mit UDP Full-Cone und Prozessrückverfolgung"
+    },
     "HttpDownload": {
       "display_name": "HTTP-Datei-Download",
       "description": "Lädt Dateien über HTTP/HTTPS mit anpassbaren Optionen herunter"
@@ -42,6 +46,18 @@
     "HttpWebhook": {
       "display_name": "HTTP-Webhook-Listener",
       "description": "Lauscht auf eingehende Webhook-Aufrufe und verarbeitet Ereignisse"
+    },
+    "HttpResponse": {
+      "display_name": "Dynamische HTTP-Antwort",
+      "description": "Ausstehende Client-Socket über request_id abrufen und berechneten Statuscode und Antworttext senden"
+    },
+    "HttpPayloadParse": {
+      "display_name": "HTTP-Payload-Adaptiv-Parser (HttpPayloadParse)",
+      "description": "Multipart-, Form-Urlencoded- oder JSON-Payloads basierend auf Content-Type adaptiv analysieren und Anhänge extrahieren"
+    },
+    "HttpServerListen": {
+      "display_name": "HTTP-API-Server-Empfänger",
+      "description": "HTTP-API-Server-Port öffnen, eingehende Client-Anfragen bündeln und Routen über Switch verteilen"
     },
     "NetworkClose": {
       "display_name": "Netzwerkverbindung schließen",
@@ -93,7 +109,27 @@
     },
     "VideoDownload": {
       "display_name": "Streaming-Video-Download",
-      "description": "Lädt HLS/M3U8-Streaming-Videos herunter und fügt sie als MP4 zusammen"
+      "description": "Lädt HLS/M3U8-Streaming-Videos herunter und fügt sie als MP4 zusammen",
+      "presets": {
+        "audio_best_mp3": "🎵 Bestes Audio extrahieren (MP3 320kbps)",
+        "video_1080p_mp4": "🎬 1080P Full-HD (Automatisches MP4-Merging)",
+        "video_best_quality": "🌟 Beste Quellqualität & alle Spuren (MKV)",
+        "subtitles_embed": "📝 Untertitel automatisch laden & einbetten",
+        "subtitles_only": "📄 Nur eigenständige Untertitel laden (SRT)",
+        "ratelimit_5m": "🛡️ Drosselung 5MB/s & Hohe Fehlertoleranz (Anti-Sperre)",
+        "fast_no_metadata": "⚡ Schneller Download (Ohne Thumbnail & Metadaten)",
+        "None": "None (Keine Cookies extrahieren)",
+        "Default": "Default (Hauptprofil)",
+        "Profile 1": "Profile 1 (Benutzerprofil 1)",
+        "Profile 2": "Profile 2 (Benutzerprofil 2)",
+        "Profile 3": "Profile 3 (Benutzerprofil 3)"
+      },
+      "fields": {
+        "cookiefile": {
+          "display_name": "Cookie-Datei oder -Text",
+          "description": "Netscape-Cookie-Dateipfad oder direkt eingefügter Cookie-Textinhalt für authentifizierte Sitzungen"
+        }
+      }
     },
     "WebSocketConnect": {
       "display_name": "WebSocket-Verbindung aufbauen",
@@ -106,6 +142,30 @@
     "WebSocketSend": {
       "display_name": "WebSocket-Nachricht senden",
       "description": "Sendet Text- oder JSON-Nachrichten über die WebSocket-Verbindung"
+    },
+    "ModbusConnect": {
+      "display_name": "Modbus-Master verbinden",
+      "description": "Stellt eine Modbus-TCP-, RTU-Seriell- oder RTU-over-TCP-Verbindung her und registriert sie im Pool"
+    },
+    "ModbusRead": {
+      "display_name": "Modbus lesen",
+      "description": "Liest Coils, diskrete Eingänge, Holding- oder Eingangsregister (FC01-FC04) mit Datentyp- und Byte-Order-Dekodierung"
+    },
+    "ModbusWrite": {
+      "display_name": "Modbus schreiben",
+      "description": "Schreibt Coils oder Holding-Register (FC05/FC06/FC15/FC16) als Modbus-Master mit Einzel- oder Mehrfachwerten"
+    },
+    "ModbusPoll": {
+      "display_name": "Modbus-Polling-Listener",
+      "description": "Fragt Modbus-Slave-Register oder Coils periodisch ab und löst asynchrone Callbacks bei Änderung oder jedem Zyklus aus"
+    },
+    "ModbusSlaveListen": {
+      "display_name": "Modbus-Slave-Server-Listener",
+      "description": "Startet einen lokalen Modbus-TCP- oder RTU-Slave-Server mit 4-Bereichs-Speicher und löst Events bei externen Schreibvorgängen aus"
+    },
+    "ModbusSlaveData": {
+      "display_name": "Modbus-Slave-Registerdaten",
+      "description": "Liest oder aktualisiert den lokalen 4-Bereichs-Speicher eines laufenden Modbus-Slave-Servers"
     }
   }
 }

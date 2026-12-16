@@ -19,9 +19,13 @@
       "display_name": "正向代理服务 (ForwardProxy)",
       "description": "启动高性能本地正向代理或隧道代理服务，支持多协议中继与用户鉴权"
     },
+    "TunProxy": {
+      "display_name": "TUN游戏加速代理 (TunProxy)",
+      "description": "启动高性能 TUN 虚拟网卡游戏加速与分流代理服务，支持 UDP Full-Cone 与进程精准反查"
+    },
     "HttpDownload": {
       "display_name": "HTTP 文件下载 (HttpDownload)",
-      "description": "通过 HTTP 网址下载文件，支持覆盖判断、超时设置与忽略证书校验"
+      "description": "通过 HTTP/HTTPS 协议高速多线程分块下载远程文件至本地磁盘，支持断点续传、智能文件名识别、自动重试与下载限速"
     },
     "HttpGet": {
       "display_name": "HTTP GET 请求 (HttpGet)",
@@ -42,6 +46,18 @@
     "HttpWebhook": {
       "display_name": "HTTP 回调监听 (HttpWebhook)",
       "description": "在本地启动轻量级微服务，等待并捕获远程系统推送的 Webhook 回调通知"
+    },
+    "HttpResponse": {
+      "display_name": "HTTP 动态响应 (HttpResponse)",
+      "description": "根据 request_id 从挂起池提取 Socket，将下游算出的状态码与 Response Body 发回客户端"
+    },
+    "HttpPayloadParse": {
+      "display_name": "HTTP 报文自适应解析器 (HttpPayloadParse)",
+      "description": "一键根据 Content-Type 智能识别或按需解析 Multipart/Form/JSON 报文，提取文件附件、表单域与 JSON 键值对"
+    },
+    "HttpServerListen": {
+      "display_name": "HTTP API 服务监听 (HttpServerListen)",
+      "description": "开启 HTTP API 服务端监听端口，捕获并发请求并配合 Switch 与 HttpResponse 实现动态 API 响应"
     },
     "NetworkClose": {
       "display_name": "关闭网络连接 (NetworkClose)",
@@ -93,7 +109,27 @@
     },
     "VideoDownload": {
       "display_name": "流媒体视频下载 (VideoDownload)",
-      "description": "解析并高速下载 HLS/M3U8 或在线流媒体视频片段并合并为完整 MP4"
+      "description": "解析并高速下载 HLS/M3U8 或在线流媒体视频片段并合并为完整 MP4",
+      "presets": {
+        "audio_best_mp3": "🎵 提取最佳纯音频 (MP3 320kbps)",
+        "video_1080p_mp4": "🎬 限 1080P 高清 (自动合并 MP4)",
+        "video_best_quality": "🌟 最高原画画质与全音轨合并 (MKV)",
+        "subtitles_embed": "📝 自动下载并内嵌中英双语字幕",
+        "subtitles_only": "📄 仅下载独立字幕 (SRT 中英双语)",
+        "ratelimit_5m": "🛡️ 限速 5MB/s 与高容错重试 (防封控)",
+        "fast_no_metadata": "⚡ 极速下载 (跳过封面与元数据注入)",
+        "None": "None (不提取 Cookie)",
+        "Default": "Default (主配置文件)",
+        "Profile 1": "Profile 1 (用户配置 1)",
+        "Profile 2": "Profile 2 (用户配置 2)",
+        "Profile 3": "Profile 3 (用户配置 3)"
+      },
+      "fields": {
+        "cookiefile": {
+          "display_name": "Cookie 文件或文本",
+          "description": "用于会员或免登录验证的 Netscape 格式 Cookie 文件路径，或直接粘贴 Cookie 文本内容"
+        }
+      }
     },
     "WebSocketConnect": {
       "display_name": "WebSocket 建立长连接 (WebSocketConnect)",
@@ -106,6 +142,30 @@
     "WebSocketSend": {
       "display_name": "WebSocket 发送消息 (WebSocketSend)",
       "description": "通过 WebSocket 通道即时发送文本或 JSON 消息到服务端"
+    },
+    "ModbusConnect": {
+      "display_name": "Modbus 主站连接 (ModbusConnect)",
+      "description": "建立 Modbus TCP、RTU 串口或 RTU-over-TCP 主站连接并注册到全局连接池"
+    },
+    "ModbusRead": {
+      "display_name": "Modbus 读取 (ModbusRead)",
+      "description": "作为 Modbus 主站读取从站线圈、离散输入、保持寄存器或输入寄存器 (FC01–FC04)，支持多类型与大小端解码"
+    },
+    "ModbusWrite": {
+      "display_name": "Modbus 写入 (ModbusWrite)",
+      "description": "作为 Modbus 主站写入从站线圈或保持寄存器 (FC05/FC06/FC15/FC16)，支持单/多值与多数据类型编码"
+    },
+    "ModbusPoll": {
+      "display_name": "Modbus 周期轮询监听 (ModbusPoll)",
+      "description": "按固定周期轮询 Modbus 从站寄存器或线圈，支持始终触发或仅数值变化时触发异步回调分支"
+    },
+    "ModbusSlaveListen": {
+      "display_name": "Modbus 从站服务监听 (ModbusSlaveListen)",
+      "description": "启动本地 Modbus TCP 或 RTU 从站监听服务，维护四区寄存器并在外部主站写入时触发异步事件"
+    },
+    "ModbusSlaveData": {
+      "display_name": "Modbus 从站寄存器读写 (ModbusSlaveData)",
+      "description": "在本地 Modbus 从站运行期间，从工作流中读写四区寄存器或线圈内存数据"
     }
   }
 }

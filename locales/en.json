@@ -19,9 +19,13 @@
       "display_name": "Forward Proxy Service",
       "description": "Launch high-performance local forward proxy server with authentication support"
     },
+    "TunProxy": {
+      "display_name": "TUN Game Proxy Accelerator",
+      "description": "Launch high-performance TUN virtual adapter game proxy accelerator with UDP Full-Cone and process tracing"
+    },
     "HttpDownload": {
       "display_name": "HTTP File Download",
-      "description": "Download remote file over HTTP/HTTPS with timeout and overwrite options"
+      "description": "High-speed multi-connection segmented HTTP/HTTPS file downloader with persistent breakpoint resume, smart filename detection, exponential backoff retry, and bandwidth throttling"
     },
     "HttpGet": {
       "display_name": "HTTP GET Request",
@@ -42,6 +46,18 @@
     "HttpWebhook": {
       "display_name": "HTTP Webhook Listener",
       "description": "Listen for incoming Webhook notifications and trigger automation workflows"
+    },
+    "HttpResponse": {
+      "display_name": "HTTP Dynamic Response",
+      "description": "Extract pending client socket by request_id and write computed status code and dynamic response body"
+    },
+    "HttpPayloadParse": {
+      "display_name": "HTTP Payload Adaptive Parser (HttpPayloadParse)",
+      "description": "Adaptively parse Multipart, Form-Urlencoded, or JSON payloads based on Content-Type, extracting file attachments and form fields with Path Traversal protection"
+    },
+    "HttpServerListen": {
+      "display_name": "HTTP API Server Listener",
+      "description": "Launch HTTP API server listener, pool pending client requests, and dispatch dynamic routes via Switch"
     },
     "NetworkClose": {
       "display_name": "Close Network Connection",
@@ -93,7 +109,27 @@
     },
     "VideoDownload": {
       "display_name": "Stream Video Download",
-      "description": "Parse and download HLS/M3U8 or stream video segments into single MP4 file"
+      "description": "Parse and download HLS/M3U8 or stream video segments into single MP4 file",
+      "presets": {
+        "audio_best_mp3": "🎵 Extract Best Audio (MP3 320kbps)",
+        "video_1080p_mp4": "🎬 1080P Full HD (Auto Merge MP4)",
+        "video_best_quality": "🌟 Best Source Quality & All Tracks (MKV)",
+        "subtitles_embed": "📝 Auto Download & Embed Bilingual Subtitles",
+        "subtitles_only": "📄 Download Standalone Subtitles Only (SRT Bilingual)",
+        "ratelimit_5m": "🛡️ Rate Limit 5MB/s & Retry Fallback (Anti-Ban)",
+        "fast_no_metadata": "⚡ Fast Download (Skip Thumbnail & Metadata)",
+        "None": "None (Do Not Extract Cookies)",
+        "Default": "Default (Main Profile)",
+        "Profile 1": "Profile 1 (User Profile 1)",
+        "Profile 2": "Profile 2 (User Profile 2)",
+        "Profile 3": "Profile 3 (User Profile 3)"
+      },
+      "fields": {
+        "cookiefile": {
+          "display_name": "Cookie File or Text",
+          "description": "Netscape format Cookie file path or raw Cookie text content for authenticated sessions"
+        }
+      }
     },
     "WebSocketConnect": {
       "display_name": "WebSocket Connect",
@@ -106,6 +142,30 @@
     "WebSocketSend": {
       "display_name": "WebSocket Send Message",
       "description": "Send text or JSON message immediately across WebSocket channel"
+    },
+    "ModbusConnect": {
+      "display_name": "Modbus Master Connect",
+      "description": "Establish a Modbus TCP, RTU Serial, or RTU-over-TCP client connection and register it in the pool"
+    },
+    "ModbusRead": {
+      "display_name": "Modbus Read",
+      "description": "Read coils, discrete inputs, holding registers, or input registers (FC01-FC04) with multi-type and byte-order decoding"
+    },
+    "ModbusWrite": {
+      "display_name": "Modbus Write",
+      "description": "Write coils or holding registers (FC05/FC06/FC15/FC16) as a Modbus master with multi-value encoding"
+    },
+    "ModbusPoll": {
+      "display_name": "Modbus Periodic Poll Listener",
+      "description": "Periodically poll Modbus slave registers or coils and trigger async callback branches on change or every cycle"
+    },
+    "ModbusSlaveListen": {
+      "display_name": "Modbus Slave Server Listener",
+      "description": "Start a local Modbus TCP or RTU slave server with 4-area memory and emit async events on external master writes"
+    },
+    "ModbusSlaveData": {
+      "display_name": "Modbus Slave Register Data",
+      "description": "Read or update the local 4-area register and coil memory of a running Modbus slave server"
     }
   }
 }

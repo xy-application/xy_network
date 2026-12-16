@@ -19,6 +19,10 @@
       "display_name": "Service de proxy direct",
       "description": "Démarre un proxy direct local haute performance avec authentification"
     },
+    "TunProxy": {
+      "display_name": "Accélérateur proxy de jeu TUN",
+      "description": "Démarre un proxy d'accélération de jeu TUN haute performance avec UDP Full-Cone et suivi des processus"
+    },
     "HttpDownload": {
       "display_name": "Téléchargement de fichier HTTP",
       "description": "Télécharge des fichiers distants par HTTP/HTTPS avec options de reprise"
@@ -42,6 +46,18 @@
     "HttpWebhook": {
       "display_name": "Écouteur de Webhook HTTP",
       "description": "Écoute les notifications Webhook entrantes et déclenche des actions"
+    },
+    "HttpResponse": {
+      "display_name": "Réponse dynamique HTTP",
+      "description": "Extraire le socket client en attente via request_id et envoyer le code de statut et le corps de réponse calculés"
+    },
+    "HttpPayloadParse": {
+      "display_name": "Analyseur adaptatif de corps HTTP (HttpPayloadParse)",
+      "description": "Analyser adaptativement les corps Multipart, Form-Urlencoded ou JSON selon le Content-Type et extraire les pièces jointes"
+    },
+    "HttpServerListen": {
+      "display_name": "Écouteur de serveur API HTTP",
+      "description": "Ouvrir le port du serveur API HTTP, regrouper les requêtes clientes et router vers Switch"
     },
     "NetworkClose": {
       "display_name": "Fermer la connexion réseau",
@@ -93,7 +109,27 @@
     },
     "VideoDownload": {
       "display_name": "Téléchargement de vidéo en streaming",
-      "description": "Télécharge des flux HLS/M3U8 et les fusionne en un fichier MP4"
+      "description": "Télécharge des flux HLS/M3U8 et les fusionne en un fichier MP4",
+      "presets": {
+        "audio_best_mp3": "🎵 Extraire le meilleur audio (MP3 320kbps)",
+        "video_1080p_mp4": "🎬 1080P Full HD (Fusion MP4 automatique)",
+        "video_best_quality": "🌟 Meilleure qualité source & pistes complètes (MKV)",
+        "subtitles_embed": "📝 Télécharger et intégrer les sous-titres",
+        "subtitles_only": "📄 Télécharger uniquement les sous-titres (SRT)",
+        "ratelimit_5m": "🛡️ Débit limité 5 Mo/s & Réessais (Anti-blocage)",
+        "fast_no_metadata": "⚡ Téléchargement ultra-rapide (Sans miniatures ni métadonnées)",
+        "None": "None (Ne pas extraire les cookies)",
+        "Default": "Default (Profil principal)",
+        "Profile 1": "Profile 1 (Profil utilisateur 1)",
+        "Profile 2": "Profile 2 (Profil utilisateur 2)",
+        "Profile 3": "Profile 3 (Profil utilisateur 3)"
+      },
+      "fields": {
+        "cookiefile": {
+          "display_name": "Fichier ou texte de Cookie",
+          "description": "Chemin du fichier Cookie au format Netscape ou contenu texte de Cookie collé directement"
+        }
+      }
     },
     "WebSocketConnect": {
       "display_name": "Connexion WebSocket",
@@ -106,6 +142,30 @@
     "WebSocketSend": {
       "display_name": "Envoyer un message WebSocket",
       "description": "Envoie immédiatement un message texte ou JSON via WebSocket"
+    },
+    "ModbusConnect": {
+      "display_name": "Connexion maître Modbus",
+      "description": "Établit une connexion client Modbus TCP, RTU série ou RTU-over-TCP et l'enregistre dans le pool"
+    },
+    "ModbusRead": {
+      "display_name": "Lecture Modbus",
+      "description": "Lit des bobines, entrées discrètes, registres de maintien ou d'entrée (FC01-FC04) avec décodage multi-types et ordre des octets"
+    },
+    "ModbusWrite": {
+      "display_name": "Écriture Modbus",
+      "description": "Écrit des bobines ou registres de maintien (FC05/FC06/FC15/FC16) en tant que maître Modbus"
+    },
+    "ModbusPoll": {
+      "display_name": "Scrutation périodique Modbus",
+      "description": "Interroge périodiquement les registres ou bobines d'un esclave Modbus et déclenche un rappel asynchrone sur changement ou à chaque cycle"
+    },
+    "ModbusSlaveListen": {
+      "display_name": "Écouteur serveur esclave Modbus",
+      "description": "Démarre un serveur esclave Modbus TCP ou RTU local à 4 zones et émet un événement asynchrone lors d'une écriture maître externe"
+    },
+    "ModbusSlaveData": {
+      "display_name": "Données registres esclave Modbus",
+      "description": "Lit ou met à jour la mémoire locale à 4 zones d'un serveur esclave Modbus actif"
     }
   }
 }

@@ -19,9 +19,13 @@
       "display_name": "正向代理服務 (ForwardProxy)",
       "description": "啟動高效能本機正向代理或通道代理服務，支援多協定中繼與使用者鑑權"
     },
+    "TunProxy": {
+      "display_name": "TUN遊戲加速代理 (TunProxy)",
+      "description": "啟動高效能 TUN 虛擬網卡遊戲加速與分流代理服務，支援 UDP Full-Cone 與處理程序精準反查"
+    },
     "HttpDownload": {
       "display_name": "HTTP 檔案下載 (HttpDownload)",
-      "description": "透過 HTTP 網址下載檔案，支援覆蓋判斷、逾時設定與忽略憑證校驗"
+      "description": "透過 HTTP/HTTPS 協定高速多執行緒分塊下載遠端檔案至本機磁碟，支援斷點續傳、智慧檔名識別、自動重試與下載限速"
     },
     "HttpGet": {
       "display_name": "HTTP GET 請求 (HttpGet)",
@@ -42,6 +46,18 @@
     "HttpWebhook": {
       "display_name": "HTTP 回呼監聽 (HttpWebhook)",
       "description": "在本地啟動輕量級微服務，等待並擷取遠端系統推播的 Webhook 回呼通知"
+    },
+    "HttpResponse": {
+      "display_name": "HTTP 動態響應 (HttpResponse)",
+      "description": "根據 request_id 從掛起池提取 Socket，將下游算出的狀態碼與 Response Body 發回客戶端"
+    },
+    "HttpPayloadParse": {
+      "display_name": "HTTP 報文自適應解析器 (HttpPayloadParse)",
+      "description": "一鍵根據 Content-Type 智能識別或按需解析 Multipart/Form/JSON 報文，提取檔案附件、表單域與 JSON 鍵值對"
+    },
+    "HttpServerListen": {
+      "display_name": "HTTP API 服務監聽 (HttpServerListen)",
+      "description": "開啟 HTTP API 服務端監聽端口，捕獲並發請求並配合 Switch 與 HttpResponse 實現動態 API 響應"
     },
     "NetworkClose": {
       "display_name": "關閉網路連線 (NetworkClose)",
@@ -93,7 +109,27 @@
     },
     "VideoDownload": {
       "display_name": "串流影音下載 (VideoDownload)",
-      "description": "解析並高速下載 HLS/M3U8 或線上串流影音片段並合併為完整 MP4"
+      "description": "解析並高速下載 HLS/M3U8 或線上串流影音片段並合併為完整 MP4",
+      "presets": {
+        "audio_best_mp3": "🎵 提取最佳純音訊 (MP3 320kbps)",
+        "video_1080p_mp4": "🎬 限 1080P 高畫質 (自動合併 MP4)",
+        "video_best_quality": "🌟 最高原畫畫質與全音軌合併 (MKV)",
+        "subtitles_embed": "📝 自動下載並內嵌中英雙語字幕",
+        "subtitles_only": "📄 僅下載獨立字幕 (SRT 中英雙語)",
+        "ratelimit_5m": "🛡️ 限速 5MB/s 與高容錯重試 (防封鎖)",
+        "fast_no_metadata": "⚡ 極速下載 (略過封面與元資料注入)",
+        "None": "None (不提取 Cookie)",
+        "Default": "Default (主要設定檔)",
+        "Profile 1": "Profile 1 (使用者設定 1)",
+        "Profile 2": "Profile 2 (使用者設定 2)",
+        "Profile 3": "Profile 3 (使用者設定 3)"
+      },
+      "fields": {
+        "cookiefile": {
+          "display_name": "Cookie 檔案或文字",
+          "description": "用於會員或免登入驗證的 Netscape 格式 Cookie 檔案路徑，或直接貼上 Cookie 文字內容"
+        }
+      }
     },
     "WebSocketConnect": {
       "display_name": "WebSocket 建立長連線 (WebSocketConnect)",
@@ -106,6 +142,30 @@
     "WebSocketSend": {
       "display_name": "WebSocket 發送訊息 (WebSocketSend)",
       "description": "透過 WebSocket 通道即時發送文字或 JSON 訊息到伺服端"
+    },
+    "ModbusConnect": {
+      "display_name": "Modbus 主站連線 (ModbusConnect)",
+      "description": "建立 Modbus TCP、RTU 序列埠或 RTU-over-TCP 主站連線並註冊至全域連線池"
+    },
+    "ModbusRead": {
+      "display_name": "Modbus 讀取 (ModbusRead)",
+      "description": "作為 Modbus 主站讀取從站線圈、離散輸入、保持暫存器或輸入暫存器 (FC01–FC04)，支援多型別與位元組序解碼"
+    },
+    "ModbusWrite": {
+      "display_name": "Modbus 寫入 (ModbusWrite)",
+      "description": "作為 Modbus 主站寫入從站線圈或保持暫存器 (FC05/FC06/FC15/FC16)，支援單/多值與多資料型別編碼"
+    },
+    "ModbusPoll": {
+      "display_name": "Modbus 週期輪詢監聽 (ModbusPoll)",
+      "description": "依固定週期輪詢 Modbus 從站暫存器或線圈，支援始終觸發或僅數值變化時觸發非同步回呼分支"
+    },
+    "ModbusSlaveListen": {
+      "display_name": "Modbus 從站服務監聽 (ModbusSlaveListen)",
+      "description": "啟動本機 Modbus TCP 或 RTU 從站監聽服務，維護四區暫存器並在外部主站寫入時觸發非同步事件"
+    },
+    "ModbusSlaveData": {
+      "display_name": "Modbus 從站暫存器讀寫 (ModbusSlaveData)",
+      "description": "於本機 Modbus 從站執行期間，從工作流程中讀寫四區暫存器或線圈記憶體資料"
     }
   }
 }

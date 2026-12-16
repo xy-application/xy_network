@@ -1,6 +1,6 @@
 ﻿# 网络建立连接 (NetworkConnect)
 
-创建 TCP 或 UDP 客户端网络连接并注册到全局连接池。
+创建 TCP 或 UDP 客户端网络连接并注册到全局连接池，支持 TLS 加密套接字 (TCPS)。
 
 ## 运行参数
 
@@ -10,7 +10,7 @@
   * 描述: 目标服务器的 IP 地址或域名。
 * **端口号 (`port_number`)**
   * 类型: `number`
-  * 默认值: `80`
+  * 默认值: `8080`
   * 描述: 目标网络服务端口号。
 * **传输协议 (`protocol`)**
   * 类型: `string`
@@ -24,11 +24,15 @@
   * 类型: `number`
   * 默认值: `3000`
   * 描述: 建立握手连接的最大超时毫秒数。
+* **启用 TLS 加密套接字 (TCPS) (`use_tls`)**
+  * 类型: `bool`
+  * 默认值: `false`
+  * 描述: 是否开启安全 TLS 加密传输层 (TCPS)。
 
 ## 输出
 
 * 类型: `string`
-* 描述: 连接成功状态提示与注册的句柄名称。
+* 描述: 连接成功状态提示与注册的句柄名称。同时自动写入 `current_socket_handle` 流程变量。
 
 ## 使用示例
 
@@ -39,6 +43,7 @@
   "port_number": 502,
   "protocol": "TCP",
   "handle_name": "plc_conn",
-  "timeout_ms": 3000
+  "timeout_ms": 3000,
+  "use_tls": false
 }
 ```

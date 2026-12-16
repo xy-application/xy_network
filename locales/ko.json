@@ -19,6 +19,10 @@
       "display_name": "포워드 프록시 서비스",
       "description": "인증을 지원하는 고성능 로컬 포워드 프록시 서버를 시작합니다"
     },
+    "TunProxy": {
+      "display_name": "TUN 게임 프록시 가속기",
+      "description": "UDP Full-Cone 및 프로세스 추적을 지원하는 고성능 TUN 가상 어댑터 게임 프록시 가속기를 시작합니다"
+    },
     "HttpDownload": {
       "display_name": "HTTP 파일 다운로드",
       "description": "HTTP/HTTPS 주소를 통해 파일을 다운로드하고 저장 옵션을 설정합니다"
@@ -42,6 +46,18 @@
     "HttpWebhook": {
       "display_name": "HTTP 웹훅 리스너",
       "description": "외부 시스템의 웹훅 호출을 대기하고 수신된 데이터를 워크플로우에 전달합니다"
+    },
+    "HttpResponse": {
+      "display_name": "HTTP 동적 응답 전송",
+      "description": "request_id로 대기 중인 소켓을 추출하여 계산된 상태 코드 및 응답 본문을 클라이언트에 전송"
+    },
+    "HttpPayloadParse": {
+      "display_name": "HTTP 페이로드 적응형 파서 (HttpPayloadParse)",
+      "description": "Content-Type에 따라 Multipart, Form-Urlencoded 또는 JSON 페이로드를 적응적으로 파싱하여 첨부 파일과 폼 필드를 추출"
+    },
+    "HttpServerListen": {
+      "display_name": "HTTP API 서버 수신 대기",
+      "description": "HTTP API 서버 포트를 열어 동시 요청을 대기하고 Switch와 연동하여 동적 API 응답 처리"
     },
     "NetworkClose": {
       "display_name": "네트워크 연결 종료",
@@ -93,7 +109,27 @@
     },
     "VideoDownload": {
       "display_name": "스트리밍 동영상 다운로드",
-      "description": "HLS/M3U8 스트리밍 영상을 다운로드하고 단일 MP4 파일로 병합합니다"
+      "description": "HLS/M3U8 스트리밍 영상을 다운로드하고 단일 MP4 파일로 병합합니다",
+      "presets": {
+        "audio_best_mp3": "🎵 최고 음질 오디오 추출 (MP3 320kbps)",
+        "video_1080p_mp4": "🎬 1080P 고화질 제한 (MP4 자동 병합)",
+        "video_best_quality": "🌟 최고 원본 화질 및 전체 오디오 트랙 병합 (MKV)",
+        "subtitles_embed": "📝 자막 자동 다운로드 및 다국어 자막 삽입",
+        "subtitles_only": "📄 독립 자막 파일만 다운로드 (SRT 다국어)",
+        "ratelimit_5m": "🛡️ 속도 제한 5MB/s 및 재시도 (차단 방지)",
+        "fast_no_metadata": "⚡ 초고속 다운로드 (썸네일 및 메타데이터 주입 건너뛰기)",
+        "None": "None (쿠키 추출 안 함)",
+        "Default": "Default (메인 프로필)",
+        "Profile 1": "Profile 1 (사용자 프로필 1)",
+        "Profile 2": "Profile 2 (사용자 프로필 2)",
+        "Profile 3": "Profile 3 (사용자 프로필 3)"
+      },
+      "fields": {
+        "cookiefile": {
+          "display_name": "Cookie 파일 또는 텍스트",
+          "description": "인증을 위한 Netscape 형식 Cookie 파일 경로 또는 직접 붙여넣은 Cookie 텍스트 내용"
+        }
+      }
     },
     "WebSocketConnect": {
       "display_name": "WebSocket 장시간 연결",
@@ -106,6 +142,30 @@
     "WebSocketSend": {
       "display_name": "WebSocket 메시지 전송",
       "description": "WebSocket을 통해 텍스트 또는 JSON 메시지를 즉시 전송합니다"
+    },
+    "ModbusConnect": {
+      "display_name": "Modbus 마스터 연결",
+      "description": "Modbus TCP, RTU 시리얼 또는 RTU-over-TCP 마스터 연결을 설정하고 연결 풀에 등록합니다"
+    },
+    "ModbusRead": {
+      "display_name": "Modbus 읽기",
+      "description": "Modbus 마스터로서 코일, 이산 입력, 홀딩 레지스터 또는 입력 레지스터(FC01-FC04)를 읽고 다중 타입 및 바이트 순서로 디코딩합니다"
+    },
+    "ModbusWrite": {
+      "display_name": "Modbus 쓰기",
+      "description": "Modbus 마스터로서 코일 또는 홀딩 레지스터(FC05/FC06/FC15/FC16)에 단일 또는 다중 값을 씁니다"
+    },
+    "ModbusPoll": {
+      "display_name": "Modbus 주기 폴링 수신 대기",
+      "description": "고정 주기로 Modbus 슬레이브 레지스터나 코일을 폴링하여 값 변경 시 또는 매 주기 비동기 콜백을 트리거합니다"
+    },
+    "ModbusSlaveListen": {
+      "display_name": "Modbus 슬레이브 서버 수신 대기",
+      "description": "로컬 Modbus TCP 또는 RTU 슬레이브 서버를 시작하고 4영역 메모리를 유지하며 외부 마스터 쓰기 시 비동기 이벤트를 발생시킵니다"
+    },
+    "ModbusSlaveData": {
+      "display_name": "Modbus 슬레이브 레지스터 읽기/쓰기",
+      "description": "실행 중인 로컬 Modbus 슬레이브의 4영역 레지스터 및 코일 메모리를 워크플로우에서 읽거나 갱신합니다"
     }
   }
 }
