@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_network",
   "name": "网络请求与文件下载 (Network & Downloader)",
-  "version": "0.56.0",
+  "version": "0.57.0",
   "group": "Network",
   "group_icon": "📡",
   "description": "提供发送 HTTP 接口请求 (API)、大文件高速下载、WebSocket 实时长连接、网络状态检测与局域网文件互传功能",
@@ -394,6 +394,20 @@
             "0"
           ],
           "description": "连接空闲无数据流转时的超时断开时长"
+        },
+        {
+          "name": "upstream",
+          "display_name": "上游代理 (direct/global/代理URL)",
+          "intrinsic_type": "String",
+          "group": "高级控制",
+          "is_advanced": true,
+          "default_type": "string",
+          "default_value": "direct",
+          "presets": [
+            "direct",
+            "global"
+          ],
+          "description": "出站连接的上游代理：direct 直连；global 跟随设置中的全局网络代理（遵守 no_proxy）；或填写 socks5://、socks5h://、http:// 代理地址。指向本机自身监听端口时会被拒绝以防自环"
         }
       ],
       "output_type": "string",
@@ -459,6 +473,22 @@
             "default_tun_proxy"
           ],
           "description": "TUN 代理服务唯一句柄标识，供 NetworkClose 联动释放"
+        },
+        {
+          "name": "proxy_protocol",
+          "display_name": "代理转发协议",
+          "intrinsic_type": "Enum",
+          "group": "高级控制",
+          "is_advanced": true,
+          "default_type": "Enum",
+          "enum_type": "TunProxyProtocol",
+          "default_value": "All",
+          "presets": [
+            "All",
+            "TCP",
+            "UDP"
+          ],
+          "description": "通过远端代理转发的传输层协议：All (TCP+UDP)、TCP 或 UDP；UDP 需远端支持 SOCKS5 UDP ASSOCIATE，不支持时默认丢弃以防直连泄漏"
         },
         {
           "name": "target_processes",

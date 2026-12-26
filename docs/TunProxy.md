@@ -6,10 +6,11 @@
 
 * **操作系统支持**:
   * **Windows (x64)**：完整原生支持 Wintun 虚拟网卡驱动与 Win32 进程端口精准反查。
-  * **其他平台 (Linux / macOS)**：当前仅支持 Windows 平台，非 Windows 平台运行将自动降级为非驱动模式 (`degraded_unsupported_os`)。
+  * **Linux (x86_64 / aarch64)**：完整原生支持 `/dev/net/tun` 虚拟网卡、Netlink 策略路由防环路、`NETLINK_SOCK_DIAG` / `/proc` 进程端口反查及 Wine/Proton `.exe` 进程名匹配。
+  * **其他平台 (macOS 等)**：当前暂未支持，非支持平台运行将自动降级为非驱动模式 (`degraded_unsupported_os`)。
 * **管理员权限要求**:
-  * **必须以管理员身份运行 (Run as Administrator)**：创建与配置 Wintun 虚拟网卡属于操作系统底层网络驱动级操作，应用程序必须拥有系统管理员提权。
-  * **未提权表现**：若以普通用户权限运行，服务 `driver_status` 将降级为 `"degraded_no_driver"`，并提示 `Creating Wintun virtual adapter requires Administrator privileges`，导致无法成功捕获流量。
+  * **必须以管理员 / root / `CAP_NET_ADMIN,CAP_NET_RAW` 权限运行**：创建与配置 TUN 虚拟网卡、策略路由表及物理网卡接口绑定 (`SO_BINDTODEVICE`) 属于操作系统底层网络权限操作。若采用 Linux 文件权能运行，需赋予 `sudo setcap cap_net_admin,cap_net_raw+ep <binary>`。
+  * **未提权表现**：若以普通用户权限运行，服务 `driver_status` 将降级为 `"degraded_no_driver"`，工作流执行将显式失败并提示权限不足，无法创建 TUN 设备或捕获流量。
 * **进程匹配与生效机制**:
   * **即时生效与无需重启**：拦截基于 Socket 端口实时反查 PID，目标进程在 `TunProxy` 启动前或启动后启动均可即时捕获，无需重启目标应用。
   * **子进程适配规则**：匹配基于实际发起网络通信的可执行文件名。若目标程序由启动器 (Launcher) 派生独立的子进程，需在 `target_processes` 中显式包含子进程可执行文件名（例如 `"Launcher.exe, GameClient.exe"`），或配置 `"*"` 通配符拦截全量流量。
