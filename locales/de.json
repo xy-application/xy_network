@@ -19,6 +19,56 @@
       "display_name": "Forward-Proxy-Dienst",
       "description": "Startet einen lokalen Forward-Proxy-Server mit Authentifizierung"
     },
+    "ReverseProxy": {
+      "display_name": "Reverse-Proxy-Dienst",
+      "description": "Startet einen leistungsstarken Reverse-Proxy mit Host-/Pfad-Routing für HTTP/HTTPS/WebSocket/gRPC, PEM-Hot-Reload, internem selbstsigniertem TLS, L4-SNI-Passthrough sowie benutzerdefinierter oder integrierter 404-Seite",
+      "fields": {
+        "handle_name": {
+          "display_name": "Dienst-Handle-ID",
+          "description": "Eindeutige Handle-Kennung für diese Reverse-Proxy-Instanz (für NetworkClose)"
+        },
+        "bind_address": {
+          "display_name": "Bind-IP-Adresse",
+          "description": "Lokale Netzwerkschnittstellen-IP (:: für IPv6/IPv4 Dual-Stack)"
+        },
+        "port": {
+          "display_name": "Listen-Port",
+          "description": "Lokaler TCP-Port für eingehende Verbindungen"
+        },
+        "tls_mode": {
+          "display_name": "TLS-Modus",
+          "description": "TLS-Terminierungsmodus: pem (lokales PEM-Zertifikat mit Hot-Reload), internal (selbstsigniertes Zertifikat), none (reines HTTP)"
+        },
+        "tls_cert_path": {
+          "display_name": "TLS-Zertifikatspfad (PEM)",
+          "description": "Pfad zur PEM-Zertifikats- oder Fullchain-Datei (z. B. Cloudflare Origin Certificate)"
+        },
+        "tls_key_path": {
+          "display_name": "TLS-Privatschlüsselpfad (PEM)",
+          "description": "Pfad zur PEM-Privatschlüsseldatei"
+        },
+        "routes_json": {
+          "display_name": "Routing-Regeln (JSON-Array)",
+          "description": "JSON-Array mit Routen für hosts, path_prefix, mode (http / tcp_passthrough), upstream, upstream_http2 und proxy_protocol"
+        },
+        "not_found_html": {
+          "display_name": "Benutzerdefinierter 404-HTML-Pfad",
+          "description": "Optionaler Pfad zu einer eigenen 404-HTML-Datei; bei leerem Feld oder Lesefehler wird die integrierte 404-Seite ausgeliefert"
+        },
+        "connect_timeout_secs": {
+          "display_name": "Upstream-Verbindungs-Timeout (s)",
+          "description": "TCP/TLS-Verbindungs-Timeout in Sekunden zu Backend-Diensten"
+        },
+        "idle_timeout_secs": {
+          "display_name": "Passthrough-Leerlauf-Timeout (s, 0=unbegrenzt)",
+          "description": "Timeout in Sekunden für L4-Passthrough-Verbindungen (0 = unbegrenzt)"
+        },
+        "upstream_tls_insecure": {
+          "display_name": "Upstream-TLS-Prüfung überspringen",
+          "description": "Zertifikatsprüfung beim Weiterleiten an selbstsignierte HTTPS-Backends überspringen"
+        }
+      }
+    },
     "TunProxy": {
       "display_name": "TUN-Spiel-Proxy-Beschleuniger",
       "description": "Startet einen hochleistungsfähigen TUN-Gaming-Proxy-Beschleuniger mit UDP Full-Cone und Prozessrückverfolgung"

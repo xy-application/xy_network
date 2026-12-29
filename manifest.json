@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_network",
   "name": "网络请求与文件下载 (Network & Downloader)",
-  "version": "0.57.0",
+  "version": "0.57.1",
   "group": "Network",
   "group_icon": "📡",
   "description": "提供发送 HTTP 接口请求 (API)、大文件高速下载、WebSocket 实时长连接、网络状态检测与局域网文件互传功能",
@@ -441,6 +441,213 @@
         "redirection de port",
         "tunnel réseau",
         "mandataire réseau"
+      ]
+    },
+    {
+      "tag": "ReverseProxy",
+      "display_name": "反向代理服务 (ReverseProxy)",
+      "icon": "🔀",
+      "platforms": "All",
+      "description": "启动高性能反向代理服务，支持按域名 (Host) 与路径前缀路由至后端 HTTP/HTTPS/WebSocket/gRPC (h2c) 服务，支持 PEM 证书热重载、内置自签名 TLS、L4 TLS SNI 透明透传 (如 VLESS+REALITY)，以及自定义与内置默认 404 页面",
+      "keywords": [
+        "reverse_proxy",
+        "proxy",
+        "caddy",
+        "nginx",
+        "https",
+        "tls",
+        "sni",
+        "websocket",
+        "grpc",
+        "反向代理",
+        "网关"
+      ],
+      "fields": [
+        {
+          "name": "handle_name",
+          "display_name": "服务句柄标识",
+          "intrinsic_type": "String",
+          "group": "高级控制",
+          "is_advanced": true,
+          "default_type": "string",
+          "default_value": "default_reverse_proxy",
+          "presets": [
+            "default_reverse_proxy"
+          ],
+          "description": "反向代理服务唯一句柄标识，供 NetworkClose 联动释放"
+        },
+        {
+          "name": "bind_address",
+          "display_name": "监听绑定 IP",
+          "intrinsic_type": "String",
+          "group": "监听配置",
+          "default_type": "string",
+          "default_value": "0.0.0.0",
+          "presets": [
+            "0.0.0.0",
+            "127.0.0.1",
+            "::"
+          ],
+          "description": "反向代理服务绑定的网络接口 IP 地址（:: 支持 IPv6/IPv4 双栈）"
+        },
+        {
+          "name": "port",
+          "display_name": "监听端口号",
+          "intrinsic_type": "Integer",
+          "required": true,
+          "group": "监听配置",
+          "default_type": "Integer",
+          "default_value": "443",
+          "presets": [
+            "443",
+            "8443",
+            "80",
+            "8080"
+          ],
+          "description": "本地反向代理监听的 TCP 端口号"
+        },
+        {
+          "name": "tls_mode",
+          "display_name": "TLS 证书模式",
+          "intrinsic_type": "Enum",
+          "required": true,
+          "group": "TLS 配置",
+          "default_type": "Enum",
+          "enum_type": "ReverseProxyTlsMode",
+          "default_value": "pem",
+          "presets": [
+            "pem",
+            "internal",
+            "none"
+          ],
+          "description": "TLS 终止模式：pem 加载本地证书私钥（支持热重载）、internal 自动生成内存自签名证书、none 纯 HTTP 明文"
+        },
+        {
+          "name": "tls_cert_path",
+          "display_name": "TLS 证书路径 (PEM)",
+          "intrinsic_type": "String",
+          "group": "TLS 配置",
+          "visible_if": {
+            "field": "tls_mode",
+            "one_of": [
+              "pem"
+            ]
+          },
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "PEM 格式公钥证书或证书链路径（如 Cloudflare Origin Certificate）"
+        },
+        {
+          "name": "tls_key_path",
+          "display_name": "TLS 私钥路径 (PEM)",
+          "intrinsic_type": "String",
+          "group": "TLS 配置",
+          "visible_if": {
+            "field": "tls_mode",
+            "one_of": [
+              "pem"
+            ]
+          },
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "PEM 格式私钥文件路径"
+        },
+        {
+          "name": "routes_json",
+          "display_name": "路由规则 (JSON 数组)",
+          "intrinsic_type": "String",
+          "required": true,
+          "group": "路由规则",
+          "default_type": "string",
+          "default_value": "[{\"hosts\":[\"example.com\",\"www.example.com\"],\"upstream\":\"127.0.0.1:8080\"}]",
+          "presets": [],
+          "description": "JSON 数组形式的路由规则，支持 hosts（精确/通配符）、path_prefix、mode（http / tcp_passthrough）、upstream、upstream_http2、proxy_protocol"
+        },
+        {
+          "name": "not_found_html",
+          "display_name": "自定义 404 页面路径",
+          "intrinsic_type": "String",
+          "group": "路由规则",
+          "default_type": "string",
+          "default_value": "",
+          "presets": [],
+          "description": "未匹配路由时返回的自定义 404 HTML 文件路径；留空或文件不可读时自动返回内置默认 404 页面"
+        },
+        {
+          "name": "connect_timeout_secs",
+          "display_name": "上游连接超时 (秒)",
+          "intrinsic_type": "Integer",
+          "group": "高级控制",
+          "is_advanced": true,
+          "default_type": "Integer",
+          "default_value": "10",
+          "presets": [
+            "5",
+            "10",
+            "30"
+          ],
+          "description": "连接上游后端服务的 TCP/TLS 建连超时秒数"
+        },
+        {
+          "name": "idle_timeout_secs",
+          "display_name": "透传空闲超时 (秒，0为不限)",
+          "intrinsic_type": "Integer",
+          "group": "高级控制",
+          "is_advanced": true,
+          "default_type": "Integer",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "300",
+            "3600"
+          ],
+          "description": "L4 透传连接的超时断开时长，0 表示不限制"
+        },
+        {
+          "name": "upstream_tls_insecure",
+          "display_name": "忽略上游 HTTPS 证书校验",
+          "intrinsic_type": "Boolean",
+          "group": "高级控制",
+          "is_advanced": true,
+          "default_type": "bool",
+          "default_value": "false",
+          "presets": [
+            "false",
+            "true"
+          ],
+          "description": "转发到 HTTPS 后端时是否跳过自签名证书校验"
+        }
+      ],
+      "output_type": "string",
+      "output_variables": [
+        { "name": "reverse_proxy_handle", "type": "string", "description": "已启动的反向代理实例句柄名称" },
+        { "name": "reverse_proxy_bind_address", "type": "string", "description": "实际绑定的监听地址与端口" },
+        { "name": "reverse_proxy_port", "type": "integer", "description": "实际监听的端口号" },
+        { "name": "reverse_proxy_status", "type": "string", "description": "服务运行状态 (running)" },
+        { "name": "last_http_response", "type": "string", "description": "包含监听地址、TLS 模式与路由数量的 JSON 摘要" }
+      ],
+      "aliases": [
+        "反向代理",
+        "域名反代",
+        "HTTPS网关",
+        "SNI透传",
+        "WebSocket反代",
+        "反向代理服務",
+        "reverse proxy",
+        "https gateway",
+        "tls termination",
+        "sni passthrough",
+        "caddy replacement",
+        "リバースプロキシ",
+        "HTTPSゲートウェイ",
+        "리버스 프록시",
+        "도메인 프록시",
+        "Reverse-Proxy",
+        "HTTPS-Gateway",
+        "proxy inverse",
+        "passerelle HTTPS"
       ]
     },
     {

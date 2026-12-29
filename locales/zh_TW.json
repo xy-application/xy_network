@@ -19,6 +19,56 @@
       "display_name": "正向代理服務 (ForwardProxy)",
       "description": "啟動高效能本機正向代理或通道代理服務，支援多協定中繼與使用者鑑權"
     },
+    "ReverseProxy": {
+      "display_name": "反向代理服務 (ReverseProxy)",
+      "description": "啟動高效能反向代理服務，支援依網域名稱與路徑路由至 HTTP/HTTPS/WebSocket/gRPC 後端、PEM 憑證熱重載、內建自簽署 TLS、L4 SNI 透明透傳及預設/自訂 404 頁面",
+      "fields": {
+        "handle_name": {
+          "display_name": "服務控制代碼識別碼",
+          "description": "反向代理服務唯一控制代碼識別碼，供 NetworkClose 聯動釋放"
+        },
+        "bind_address": {
+          "display_name": "監聽綁定 IP",
+          "description": "反向代理服務綁定的網路介面 IP 位址（:: 支援 IPv6/IPv4 雙堆疊）"
+        },
+        "port": {
+          "display_name": "監聽連接埠號",
+          "description": "本機反向代理監聽的 TCP 連接埠號"
+        },
+        "tls_mode": {
+          "display_name": "TLS 憑證模式",
+          "description": "TLS 終止模式：pem 載入本機憑證私鑰（支援熱重載）、internal 自動產生自簽署憑證、none 純 HTTP 明文"
+        },
+        "tls_cert_path": {
+          "display_name": "TLS 憑證路徑 (PEM)",
+          "description": "PEM 格式公鑰憑證或憑證鏈路徑（如 Cloudflare Origin Certificate）"
+        },
+        "tls_key_path": {
+          "display_name": "TLS 私鑰路徑 (PEM)",
+          "description": "PEM 格式私鑰檔案路徑"
+        },
+        "routes_json": {
+          "display_name": "路由規則 (JSON 陣列)",
+          "description": "JSON 陣列形式的路由規則，支援 hosts、path_prefix、mode (http / tcp_passthrough)、upstream、upstream_http2、proxy_protocol"
+        },
+        "not_found_html": {
+          "display_name": "自訂 404 頁面路徑",
+          "description": "未匹配路由時回傳的自訂 404 HTML 檔案路徑；留空或檔案無法讀取時自動回傳內建預設 404 頁面"
+        },
+        "connect_timeout_secs": {
+          "display_name": "上游連線逾時 (秒)",
+          "description": "連線至上游後端服務的 TCP/TLS 建連逾時秒數"
+        },
+        "idle_timeout_secs": {
+          "display_name": "透傳閒置逾時 (秒，0為不限)",
+          "description": "L4 透傳連線的逾時中斷時長，0 表示不限制"
+        },
+        "upstream_tls_insecure": {
+          "display_name": "略過上游 HTTPS 憑證驗證",
+          "description": "轉發至 HTTPS 後端時是否略過自簽署憑證驗證"
+        }
+      }
+    },
     "TunProxy": {
       "display_name": "TUN遊戲加速代理 (TunProxy)",
       "description": "啟動高效能 TUN 虛擬網卡遊戲加速與分流代理服務，支援 UDP Full-Cone 與處理程序精準反查"

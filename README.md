@@ -1,6 +1,6 @@
 # 📡 网络请求与文件下载套件 (Network & Downloader Suite)
 
-[![Plugin Version](https://img.shields.io/badge/version-0.57.0-blue.svg)](manifest.json)
+[![Plugin Version](https://img.shields.io/badge/version-0.57.1-blue.svg)](manifest.json)
 [![Group](https://img.shields.io/badge/group-Network-indigo.svg)](#)
 [![Platform](https://img.shields.io/badge/platform-All-green.svg)](#)
 [![License](https://img.shields.io/badge/license-Freeware-brightgreen.svg)](#)

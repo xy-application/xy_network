@@ -19,6 +19,56 @@
       "display_name": "Service de proxy direct",
       "description": "Démarre un proxy direct local haute performance avec authentification"
     },
+    "ReverseProxy": {
+      "display_name": "Service de proxy inverse",
+      "description": "Démarre un proxy inverse haute performance prenant en charge le routage par hôte et préfixe vers HTTP/HTTPS/WebSocket/gRPC, le rechargement à chaud PEM, le TLS auto-signé interne, le passthrough SNI L4 et une page 404 personnalisée ou par défaut",
+      "fields": {
+        "handle_name": {
+          "display_name": "Identifiant de handle",
+          "description": "Identifiant unique de cette instance de proxy inverse (utilisé par NetworkClose)"
+        },
+        "bind_address": {
+          "display_name": "Adresse IP d'écoute",
+          "description": "Adresse IP d'interface réseau locale (:: pour double pile IPv6/IPv4)"
+        },
+        "port": {
+          "display_name": "Port d'écoute",
+          "description": "Port TCP local sur lequel le proxy inverse écoute"
+        },
+        "tls_mode": {
+          "display_name": "Mode TLS",
+          "description": "Mode de terminaison TLS : pem (certificat PEM local avec rechargement à chaud), internal (certificat auto-signé), none (HTTP en clair)"
+        },
+        "tls_cert_path": {
+          "display_name": "Chemin du certificat TLS (PEM)",
+          "description": "Chemin vers le fichier de certificat PEM ou chaîne complète (ex. Cloudflare Origin Certificate)"
+        },
+        "tls_key_path": {
+          "display_name": "Chemin de la clé privée TLS (PEM)",
+          "description": "Chemin vers le fichier de clé privée PEM"
+        },
+        "routes_json": {
+          "display_name": "Règles de routage (tableau JSON)",
+          "description": "Tableau JSON de règles prenant en charge hosts, path_prefix, mode (http / tcp_passthrough), upstream, upstream_http2 et proxy_protocol"
+        },
+        "not_found_html": {
+          "display_name": "Chemin de la page 404 personnalisée",
+          "description": "Chemin facultatif vers une page HTML 404 personnalisée ; sert la page 404 intégrée si vide ou illisible"
+        },
+        "connect_timeout_secs": {
+          "display_name": "Délai de connexion amont (s)",
+          "description": "Délai d'expiration TCP/TLS en secondes lors de la connexion aux serveurs amont"
+        },
+        "idle_timeout_secs": {
+          "display_name": "Délai d'inactivité passthrough (s, 0=illimité)",
+          "description": "Délai en secondes pour les connexions L4 passthrough (0 pour illimité)"
+        },
+        "upstream_tls_insecure": {
+          "display_name": "Ignorer la vérification TLS amont",
+          "description": "Ignorer la vérification des certificats lors du transfert vers des serveurs HTTPS auto-signés"
+        }
+      }
+    },
     "TunProxy": {
       "display_name": "Accélérateur proxy de jeu TUN",
       "description": "Démarre un proxy d'accélération de jeu TUN haute performance avec UDP Full-Cone et suivi des processus"

@@ -19,6 +19,56 @@
       "display_name": "포워드 프록시 서비스",
       "description": "인증을 지원하는 고성능 로컬 포워드 프록시 서버를 시작합니다"
     },
+    "ReverseProxy": {
+      "display_name": "리버스 프록시 서비스",
+      "description": "호스트 및 경로 접두사 기반 HTTP/HTTPS/WebSocket/gRPC 라우팅, PEM 인증서 핫 리로드, 내장 자체 서명 TLS, L4 SNI 패스스루 및 기본/사용자 지정 404 페이지를 지원하는 고성능 리버스 프록시를 시작합니다",
+      "fields": {
+        "handle_name": {
+          "display_name": "서비스 핸들 ID",
+          "description": "NetworkClose로 종료할 때 사용하는 고유 핸들 식별자"
+        },
+        "bind_address": {
+          "display_name": "바인드 IP 주소",
+          "description": "수신 대기할 네트워크 인터페이스 IP 주소(:: 입력 시 IPv6/IPv4 듀얼 스택 지원)"
+        },
+        "port": {
+          "display_name": "수신 포트 번호",
+          "description": "리버스 프록시가 수신 대기할 로컬 TCP 포트 번호"
+        },
+        "tls_mode": {
+          "display_name": "TLS 인증서 모드",
+          "description": "TLS 종단 모드: pem(로컬 PEM 인증서 및 핫 리로드), internal(자동 자체 서명 인증서), none(평문 HTTP)"
+        },
+        "tls_cert_path": {
+          "display_name": "TLS 인증서 경로 (PEM)",
+          "description": "PEM 형식의 인증서 또는 체인 파일 경로(예: Cloudflare Origin Certificate)"
+        },
+        "tls_key_path": {
+          "display_name": "TLS 개인 키 경로 (PEM)",
+          "description": "PEM 형식의 개인 키 파일 경로"
+        },
+        "routes_json": {
+          "display_name": "라우팅 규칙 (JSON 배열)",
+          "description": "hosts, path_prefix, mode(http / tcp_passthrough), upstream, upstream_http2, proxy_protocol을 정의하는 JSON 배열"
+        },
+        "not_found_html": {
+          "display_name": "사용자 지정 404 페이지 경로",
+          "description": "일치하는 경로가 없을 때 반환할 사용자 지정 404 HTML 파일 경로(비어 있거나 읽을 수 없으면 기본 404 페이지 반환)"
+        },
+        "connect_timeout_secs": {
+          "display_name": "업스트림 연결 시간 초과 (초)",
+          "description": "백엔드 서버 TCP/TLS 연결 시간 초과(초)"
+        },
+        "idle_timeout_secs": {
+          "display_name": "패스스루 유휴 시간 초과 (초, 0=무제한)",
+          "description": "L4 패스스루 연결 시간 초과(초, 0은 무제한)"
+        },
+        "upstream_tls_insecure": {
+          "display_name": "업스트림 HTTPS 인증서 검증 건너뛰기",
+          "description": "자체 서명 HTTPS 백엔드로 전달할 때 인증서 검증을 건너뜁니다"
+        }
+      }
+    },
     "TunProxy": {
       "display_name": "TUN 게임 프록시 가속기",
       "description": "UDP Full-Cone 및 프로세스 추적을 지원하는 고성능 TUN 가상 어댑터 게임 프록시 가속기를 시작합니다"

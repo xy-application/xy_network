@@ -19,6 +19,56 @@
       "display_name": "フォワードプロキシサービス",
       "description": "認証機能付きのローカルフォワードプロキシサーバーを起動します"
     },
+    "ReverseProxy": {
+      "display_name": "リバースプロキシサービス",
+      "description": "ホスト名・パスプレフィックスによるHTTP/HTTPS/WebSocket/gRPCルーティング、PEM証明書ホットリロード、自己署名TLS、L4 SNIパススルー、標準/カスタム404ページに対応した高性能リバースプロキシを起動します",
+      "fields": {
+        "handle_name": {
+          "display_name": "サービスハンドルID",
+          "description": "NetworkClose による停止管理用の一意のハンドル識別子"
+        },
+        "bind_address": {
+          "display_name": "バインドIPアドレス",
+          "description": "リッスンするネットワークインターフェースのIPアドレス（:: で IPv6/IPv4 デュアルスタック対応）"
+        },
+        "port": {
+          "display_name": "リッスンポート番号",
+          "description": "リバースプロキシが待機するローカルTCPポート番号"
+        },
+        "tls_mode": {
+          "display_name": "TLS証明書モード",
+          "description": "TLS終端モード：pem（ローカルPEM証明書・ホットリロード対応）、internal（自動自己署名証明書）、none（平文HTTP）"
+        },
+        "tls_cert_path": {
+          "display_name": "TLS証明書パス (PEM)",
+          "description": "PEM形式の証明書またはフルチェーンファイルのパス（Cloudflare Origin Certificate等）"
+        },
+        "tls_key_path": {
+          "display_name": "TLS秘密鍵パス (PEM)",
+          "description": "PEM形式の秘密鍵ファイルのパス"
+        },
+        "routes_json": {
+          "display_name": "ルーティングルール (JSON配列)",
+          "description": "hosts、path_prefix、mode (http / tcp_passthrough)、upstream、upstream_http2、proxy_protocol を指定するJSON配列"
+        },
+        "not_found_html": {
+          "display_name": "カスタム404ページパス",
+          "description": "一致するルートがない場合に返すカスタム404 HTMLパス（空欄または読込不可時は内蔵デフォルト404ページを返却）"
+        },
+        "connect_timeout_secs": {
+          "display_name": "アップストリーム接続タイムアウト (秒)",
+          "description": "バックエンドへのTCP/TLS接続確立タイムアウト秒数"
+        },
+        "idle_timeout_secs": {
+          "display_name": "パススルーアイドルタイムアウト (秒、0で無制限)",
+          "description": "L4パススルー接続のタイムアウト秒数（0で無制限）"
+        },
+        "upstream_tls_insecure": {
+          "display_name": "アップストリームHTTPS証明書検証をスキップ",
+          "description": "自己署名HTTPSバックエンドへ転送する際に証明書検証を省略します"
+        }
+      }
+    },
     "TunProxy": {
       "display_name": "TUNゲームアクセラレータプロキシ",
       "description": "UDP Full-Coneとプロセス追跡に対応した高性能TUN仮想アダプターゲームプロキシを起動します"

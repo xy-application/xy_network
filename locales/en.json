@@ -19,6 +19,56 @@
       "display_name": "Forward Proxy Service",
       "description": "Launch high-performance local forward proxy server with authentication support"
     },
+    "ReverseProxy": {
+      "display_name": "Reverse Proxy Service",
+      "description": "Launch a high-performance reverse proxy supporting Host and path-prefix routing to HTTP/HTTPS/WebSocket/gRPC upstreams, PEM hot-reload TLS, internal self-signed TLS, L4 SNI passthrough, and custom or built-in 404 pages",
+      "fields": {
+        "handle_name": {
+          "display_name": "Service Handle ID",
+          "description": "Unique handle identifier for this reverse proxy instance (used by NetworkClose)"
+        },
+        "bind_address": {
+          "display_name": "Bind IP Address",
+          "description": "Local network interface IP to bind (use :: for dual-stack IPv6/IPv4)"
+        },
+        "port": {
+          "display_name": "Listen Port",
+          "description": "Local TCP port to bind and listen on"
+        },
+        "tls_mode": {
+          "display_name": "TLS Mode",
+          "description": "TLS termination mode: pem (local PEM cert/key with hot-reload), internal (auto self-signed cert), or none (plain HTTP)"
+        },
+        "tls_cert_path": {
+          "display_name": "TLS Certificate Path (PEM)",
+          "description": "Path to PEM certificate or fullchain file (e.g., Cloudflare Origin Certificate)"
+        },
+        "tls_key_path": {
+          "display_name": "TLS Private Key Path (PEM)",
+          "description": "Path to PEM private key file"
+        },
+        "routes_json": {
+          "display_name": "Route Rules (JSON Array)",
+          "description": "JSON array of route rules supporting hosts, path_prefix, mode (http / tcp_passthrough), upstream, upstream_http2, and proxy_protocol"
+        },
+        "not_found_html": {
+          "display_name": "Custom 404 HTML Path",
+          "description": "Optional path to a custom 404 HTML file; falls back to the built-in 404 page if empty or unreadable"
+        },
+        "connect_timeout_secs": {
+          "display_name": "Upstream Connect Timeout (s)",
+          "description": "TCP/TLS connection timeout in seconds when dialing upstream backends"
+        },
+        "idle_timeout_secs": {
+          "display_name": "Passthrough Idle Timeout (s, 0=unlimited)",
+          "description": "Timeout in seconds for L4 passthrough connections (0 for unlimited)"
+        },
+        "upstream_tls_insecure": {
+          "display_name": "Skip Upstream TLS Verification",
+          "description": "Skip certificate verification when forwarding to self-signed HTTPS upstreams"
+        }
+      }
+    },
     "TunProxy": {
       "display_name": "TUN Game Proxy Accelerator",
       "description": "Launch high-performance TUN virtual adapter game proxy accelerator with UDP Full-Cone and process tracing"
